@@ -3,22 +3,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>سجل الخزنة | يوسف وجودي</title>
+<title>Ø³Ø¬Ù„ Ø§Ù„Ø®Ø²Ù†Ø© | ÙŠÙˆØ³Ù ÙˆØ¬ÙˆØ¯ÙŠ</title>
 
-<!-- PWA: manifest + أيقونات + إعدادات التثبيت -->
+<!-- PWA: manifest + Ø£ÙŠÙ‚ÙˆÙ†Ø§Øª + Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª Ø§Ù„ØªØ«Ø¨ÙŠØª -->
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0F2A33">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="سجل الخزنة">
+<meta name="apple-mobile-web-app-title" content="Ø³Ø¬Ù„ Ø§Ù„Ø®Ø²Ù†Ø©">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;900&family=Amiri:wght@400;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 
-<!-- Firebase: تسجيل الدخول + المزامنة اللحظية -->
+<!-- SheetJS: ØªØµØ¯ÙŠØ± Excel Ø­Ù‚ÙŠÙ‚ÙŠ (xlsx) -->
+<script src="https://unpkg.com/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+<!-- Firebase: ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø¯Ø®ÙˆÙ„ + Ø§Ù„Ù…Ø²Ø§Ù…Ù†Ø© Ø§Ù„Ù„Ø­Ø¸ÙŠØ© -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -188,17 +191,17 @@
 </head>
 <body>
 
-<!-- شاشة تسجيل الدخول -->
+<!-- Ø´Ø§Ø´Ø© ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø¯Ø®ÙˆÙ„ -->
 <div id="login-screen">
   <div class="login-card">
-    <div class="brand-seal">خ</div>
-    <h2>سجل الخزنة</h2>
-    <p>سجّل دخولك للمتابعة — البيانات متزامنة على كل الأجهزة</p>
+    <div class="brand-seal">Ø®</div>
+    <h2>Ø³Ø¬Ù„ Ø§Ù„Ø®Ø²Ù†Ø©</h2>
+    <p>Ø³Ø¬Ù‘Ù„ Ø¯Ø®ÙˆÙ„Ùƒ Ù„Ù„Ù…ØªØ§Ø¨Ø¹Ø© â€” Ø§Ù„Ø¨ÙŠØ§Ù†Ø§Øª Ù…ØªØ²Ø§Ù…Ù†Ø© Ø¹Ù„Ù‰ ÙƒÙ„ Ø§Ù„Ø£Ø¬Ù‡Ø²Ø©</p>
     <div class="login-error" id="login-error"></div>
     <form id="login-form">
-      <div class="field"><label>البريد الإلكتروني</label><input type="email" id="login-email" required autocomplete="username"></div>
-      <div class="field"><label>كلمة المرور</label><input type="password" id="login-password" required autocomplete="current-password"></div>
-      <button class="btn btn-primary" type="submit" id="login-submit">تسجيل الدخول</button>
+      <div class="field"><label>Ø§Ù„Ø¨Ø±ÙŠØ¯ Ø§Ù„Ø¥Ù„ÙƒØªØ±ÙˆÙ†ÙŠ</label><input type="email" id="login-email" required autocomplete="username"></div>
+      <div class="field"><label>ÙƒÙ„Ù…Ø© Ø§Ù„Ù…Ø±ÙˆØ±</label><input type="password" id="login-password" required autocomplete="current-password"></div>
+      <button class="btn btn-primary" type="submit" id="login-submit">ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø¯Ø®ÙˆÙ„</button>
     </form>
   </div>
 </div>
@@ -206,41 +209,41 @@
 <div class="app hidden" id="app-root">
   <aside class="sidebar">
     <div class="brand">
-      <div class="brand-seal">خ</div>
-      <div><h1>سجل الخزنة</h1><span>يوسف · جودي · عملاء</span></div>
+      <div class="brand-seal">Ø®</div>
+      <div><h1>Ø³Ø¬Ù„ Ø§Ù„Ø®Ø²Ù†Ø©</h1><span>ÙŠÙˆØ³Ù Â· Ø¬ÙˆØ¯ÙŠ Â· Ø¹Ù…Ù„Ø§Ø¡</span></div>
     </div>
     <nav id="nav">
-      <button data-tab="dashboard" class="active"><span class="dot"></span> لوحة التحكم</button>
-      <button data-tab="yousef"><span class="dot"></span> محل يوسف</button>
-      <button data-tab="gudy"><span class="dot"></span> محل جودي</button>
-      <button data-tab="main"><span class="dot"></span> الخزنة الرئيسية</button>
-      <button data-tab="clients"><span class="dot"></span> كل العملاء</button>
-      <button data-tab="all"><span class="dot"></span> كل المعاملات</button>
-      <button data-tab="reports"><span class="dot"></span> التقرير الشهري</button>
-      <button data-tab="settings"><span class="dot"></span> الإعدادات</button>
+      <button data-tab="dashboard" class="active"><span class="dot"></span> Ù„ÙˆØ­Ø© Ø§Ù„ØªØ­ÙƒÙ…</button>
+      <button data-tab="yousef"><span class="dot"></span> Ù…Ø­Ù„ ÙŠÙˆØ³Ù</button>
+      <button data-tab="gudy"><span class="dot"></span> Ù…Ø­Ù„ Ø¬ÙˆØ¯ÙŠ</button>
+      <button data-tab="main"><span class="dot"></span> Ø§Ù„Ø®Ø²Ù†Ø© Ø§Ù„Ø±Ø¦ÙŠØ³ÙŠØ©</button>
+      <button data-tab="clients"><span class="dot"></span> ÙƒÙ„ Ø§Ù„Ø¹Ù…Ù„Ø§Ø¡</button>
+      <button data-tab="all"><span class="dot"></span> ÙƒÙ„ Ø§Ù„Ù…Ø¹Ø§Ù…Ù„Ø§Øª</button>
+      <button data-tab="reports"><span class="dot"></span> Ø§Ù„ØªÙ‚Ø§Ø±ÙŠØ±</button>
+      <button data-tab="settings"><span class="dot"></span> Ø§Ù„Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª</button>
     </nav>
-    <button id="btn-install-app" class="btn btn-transfer" style="display:none;margin-bottom:12px;width:100%;">⬇ تثبيت التطبيق</button>
+    <button id="btn-install-app" class="btn btn-transfer" style="display:none;margin-bottom:12px;width:100%;">â¬‡ ØªØ«Ø¨ÙŠØª Ø§Ù„ØªØ·Ø¨ÙŠÙ‚</button>
     <div class="user-badge">
-      <span id="user-email-label">—</span>
-      <span><span class="sync-dot" id="sync-dot"></span><button id="btn-logout">خروج</button></span>
+      <span id="user-email-label">â€”</span>
+      <span><span class="sync-dot" id="sync-dot"></span><button id="btn-logout">Ø®Ø±ÙˆØ¬</button></span>
     </div>
-    <div class="credit">تصميم: <b>أحمد حاتم</b><br>ت: 01022329648</div>
+    <div class="credit">ØªØµÙ…ÙŠÙ…: <b>Ø£Ø­Ù…Ø¯ Ø­Ø§ØªÙ…</b><br>Øª: 01022329648</div>
   </aside>
 
   <main>
     <div class="topline">
       <div>
-        <h2 id="page-title">لوحة التحكم</h2>
-        <p id="page-sub">نظرة عامة على أرصدة الخزنة والمحلات والعملاء</p>
+        <h2 id="page-title">Ù„ÙˆØ­Ø© Ø§Ù„ØªØ­ÙƒÙ…</h2>
+        <p id="page-sub">Ù†Ø¸Ø±Ø© Ø¹Ø§Ù…Ø© Ø¹Ù„Ù‰ Ø£Ø±ØµØ¯Ø© Ø§Ù„Ø®Ø²Ù†Ø© ÙˆØ§Ù„Ù…Ø­Ù„Ø§Øª ÙˆØ§Ù„Ø¹Ù…Ù„Ø§Ø¡</p>
       </div>
-      <div class="today-badge" id="today-badge">—</div>
+      <div class="today-badge" id="today-badge">â€”</div>
     </div>
 
     <!-- DASHBOARD -->
     <section class="panel active" id="panel-dashboard">
-      <div class="seal-wrap"><div class="seal"><div class="t1">الرصيد الإجمالي</div><div class="t2" id="seal-total">0</div><div class="t3">جنيه مصري</div></div></div>
+      <div class="seal-wrap"><div class="seal"><div class="t1">Ø§Ù„Ø±ØµÙŠØ¯ Ø§Ù„Ø¥Ø¬Ù…Ø§Ù„ÙŠ</div><div class="t2" id="seal-total">0</div><div class="t3">Ø¬Ù†ÙŠÙ‡ Ù…ØµØ±ÙŠ</div></div></div>
       <div class="grid" id="dash-cards"></div>
-      <div class="paper"><h3 class="section-title">آخر الحركات</h3><div id="dash-recent"></div></div>
+      <div class="paper"><h3 class="section-title">Ø¢Ø®Ø± Ø§Ù„Ø­Ø±ÙƒØ§Øª</h3><div id="dash-recent"></div></div>
     </section>
 
     <!-- YOUSEF / GUDY / MAIN : built dynamically -->
@@ -251,23 +254,23 @@
     <!-- ALL CLIENTS -->
     <section class="panel" id="panel-clients">
       <div class="paper">
-        <h3 class="section-title">إضافة عميل جديد</h3>
+        <h3 class="section-title">Ø¥Ø¶Ø§ÙØ© Ø¹Ù…ÙŠÙ„ Ø¬Ø¯ÙŠØ¯</h3>
         <form class="inline-form" id="form-add-client">
-          <div class="field grow-2"><label>اسم العميل</label><input type="text" id="new-client-name" placeholder="مثال: عميل الجملة أ" required></div>
-          <div class="field"><label>الرصيد الافتتاحي</label><input type="number" step="0.01" id="new-client-opening" value="0"></div>
+          <div class="field grow-2"><label>Ø§Ø³Ù… Ø§Ù„Ø¹Ù…ÙŠÙ„</label><input type="text" id="new-client-name" placeholder="Ù…Ø«Ø§Ù„: Ø¹Ù…ÙŠÙ„ Ø§Ù„Ø¬Ù…Ù„Ø© Ø£" required></div>
+          <div class="field"><label>Ø§Ù„Ø±ØµÙŠØ¯ Ø§Ù„Ø§ÙØªØªØ§Ø­ÙŠ</label><input type="number" step="0.01" id="new-client-opening" value="0"></div>
           <div class="field">
-            <label>مرتبط بمحل</label>
+            <label>Ù…Ø±ØªØ¨Ø· Ø¨Ù…Ø­Ù„</label>
             <select id="new-client-shop">
-              <option value="">عميل عام (خارجي)</option>
-              <option value="yousef">محل يوسف</option>
-              <option value="gudy">محل جودي</option>
+              <option value="">Ø¹Ù…ÙŠÙ„ Ø¹Ø§Ù… (Ø®Ø§Ø±Ø¬ÙŠ)</option>
+              <option value="yousef">Ù…Ø­Ù„ ÙŠÙˆØ³Ù</option>
+              <option value="gudy">Ù…Ø­Ù„ Ø¬ÙˆØ¯ÙŠ</option>
             </select>
           </div>
-          <button class="btn btn-primary" type="submit">إضافة العميل</button>
+          <button class="btn btn-primary" type="submit">Ø¥Ø¶Ø§ÙØ© Ø§Ù„Ø¹Ù…ÙŠÙ„</button>
         </form>
       </div>
       <div class="paper">
-        <h3 class="section-title">كل العملاء</h3>
+        <h3 class="section-title">ÙƒÙ„ Ø§Ù„Ø¹Ù…Ù„Ø§Ø¡</h3>
         <div class="clients-list" id="clients-list-all"></div>
       </div>
       <div class="paper" id="client-detail-all" style="display:none;"></div>
@@ -276,28 +279,31 @@
     <!-- ALL TRANSACTIONS -->
     <section class="panel" id="panel-all">
       <div class="paper">
-        <h3 class="section-title">كل المعاملات</h3>
+        <h3 class="section-title">ÙƒÙ„ Ø§Ù„Ù…Ø¹Ø§Ù…Ù„Ø§Øª</h3>
         <div class="filters">
-          <select id="filter-account"><option value="">كل الحسابات</option></select>
-          <select id="filter-type"><option value="">كل الأنواع</option><option value="in">توريد</option><option value="out">مصروف</option><option value="transfer">تحويلات</option></select>
-          <input type="date" id="filter-from" title="من تاريخ">
-          <input type="date" id="filter-to" title="إلى تاريخ">
-          <button class="btn btn-ghost" id="btn-clear-filters">مسح الفلاتر</button>
-          <button class="btn btn-ghost" id="btn-export-csv">تصدير CSV</button>
-          <button class="btn btn-ghost" id="btn-print-all">🖶 طباعة</button>
+          <select id="filter-account"><option value="">ÙƒÙ„ Ø§Ù„Ø­Ø³Ø§Ø¨Ø§Øª</option></select>
+          <select id="filter-type"><option value="">ÙƒÙ„ Ø§Ù„Ø£Ù†ÙˆØ§Ø¹</option><option value="in">ØªÙˆØ±ÙŠØ¯</option><option value="out">Ù…ØµØ±ÙˆÙ</option><option value="transfer">ØªØ­ÙˆÙŠÙ„Ø§Øª</option></select>
+          <input type="date" id="filter-from" title="Ù…Ù† ØªØ§Ø±ÙŠØ®">
+          <input type="date" id="filter-to" title="Ø¥Ù„Ù‰ ØªØ§Ø±ÙŠØ®">
+          <button class="btn btn-ghost" id="btn-clear-filters">Ù…Ø³Ø­ Ø§Ù„ÙÙ„Ø§ØªØ±</button>
+          <button class="btn btn-ghost" id="btn-export-csv">ØªØµØ¯ÙŠØ± CSV</button>
+          <button class="btn btn-ghost" id="btn-export-excel">ðŸ“Š ØªØµØ¯ÙŠØ± Excel</button>
+          <button class="btn btn-ghost" id="btn-print-all">ðŸ–¶ Ø·Ø¨Ø§Ø¹Ø©</button>
         </div>
         <div id="all-tx-table"></div>
       </div>
     </section>
 
-    <!-- MONTHLY REPORT -->
+    <!-- REPORTS: FROM/TO DATE RANGE -->
     <section class="panel" id="panel-reports">
       <div class="paper">
-        <h3 class="section-title">اختيار الشهر</h3>
+        <h3 class="section-title">Ø§Ø®ØªÙŠØ§Ø± Ø§Ù„ÙØªØ±Ø©</h3>
         <form class="inline-form" id="form-report">
-          <div class="field"><label>الشهر</label><input type="month" id="report-month"></div>
-          <button class="btn btn-primary" type="submit">عرض التقرير</button>
-          <button class="btn btn-ghost" type="button" id="btn-print-report">🖶 طباعة التقرير</button>
+          <div class="field"><label>Ù…Ù† ØªØ§Ø±ÙŠØ®</label><input type="date" id="report-from" required></div>
+          <div class="field"><label>Ø¥Ù„Ù‰ ØªØ§Ø±ÙŠØ®</label><input type="date" id="report-to" required></div>
+          <button class="btn btn-primary" type="submit">Ø¹Ø±Ø¶ Ø§Ù„ØªÙ‚Ø±ÙŠØ±</button>
+          <button class="btn btn-ghost" type="button" id="btn-print-report">ðŸ–¶ Ø·Ø¨Ø§Ø¹Ø© Ø§Ù„ØªÙ‚Ø±ÙŠØ±</button>
+          <button class="btn btn-ghost" type="button" id="btn-export-report-excel">ðŸ“Š ØªØµØ¯ÙŠØ± Excel</button>
         </form>
       </div>
       <div class="paper" id="report-output"></div>
@@ -306,18 +312,18 @@
     <!-- SETTINGS -->
     <section class="panel" id="panel-settings">
       <div class="paper">
-        <h3 class="section-title">الأرصدة الافتتاحية</h3>
+        <h3 class="section-title">Ø§Ù„Ø£Ø±ØµØ¯Ø© Ø§Ù„Ø§ÙØªØªØ§Ø­ÙŠØ©</h3>
         <form class="inline-form" id="form-openings">
-          <div class="field"><label>الخزنة الرئيسية</label><input type="number" step="0.01" id="opening-main"></div>
-          <div class="field"><label>محل يوسف</label><input type="number" step="0.01" id="opening-yousef"></div>
-          <div class="field"><label>محل جودي</label><input type="number" step="0.01" id="opening-gudy"></div>
-          <button class="btn btn-primary" type="submit">حفظ الأرصدة</button>
+          <div class="field"><label>Ø§Ù„Ø®Ø²Ù†Ø© Ø§Ù„Ø±Ø¦ÙŠØ³ÙŠØ©</label><input type="number" step="0.01" id="opening-main"></div>
+          <div class="field"><label>Ù…Ø­Ù„ ÙŠÙˆØ³Ù</label><input type="number" step="0.01" id="opening-yousef"></div>
+          <div class="field"><label>Ù…Ø­Ù„ Ø¬ÙˆØ¯ÙŠ</label><input type="number" step="0.01" id="opening-gudy"></div>
+          <button class="btn btn-primary" type="submit">Ø­ÙØ¸ Ø§Ù„Ø£Ø±ØµØ¯Ø©</button>
         </form>
       </div>
       <div class="paper">
-        <h3 class="section-title">بيانات البرنامج</h3>
+        <h3 class="section-title">Ø¨ÙŠØ§Ù†Ø§Øª Ø§Ù„Ø¨Ø±Ù†Ø§Ù…Ø¬</h3>
         <p style="color:var(--ink-soft);font-size:13.5px;line-height:1.9;">
-          يتم حفظ جميع البيانات تلقائيًا. عند تسجيل "تحويل إلى الخزنة الرئيسية" من أي محل، يتم خصم المبلغ من المحل وإضافته للخزنة الرئيسية تلقائيًا في نفس اللحظة. استخدم زر التصدير أو الطباعة لعمل نسخة احتياطية أو تقرير ورقي.
+          ÙŠØªÙ… Ø­ÙØ¸ Ø¬Ù…ÙŠØ¹ Ø§Ù„Ø¨ÙŠØ§Ù†Ø§Øª ØªÙ„Ù‚Ø§Ø¦ÙŠÙ‹Ø§. Ø¹Ù†Ø¯ ØªØ³Ø¬ÙŠÙ„ "ØªØ­ÙˆÙŠÙ„ Ø¥Ù„Ù‰ Ø§Ù„Ø®Ø²Ù†Ø© Ø§Ù„Ø±Ø¦ÙŠØ³ÙŠØ©" Ù…Ù† Ø£ÙŠ Ù…Ø­Ù„ØŒ ÙŠØªÙ… Ø®ØµÙ… Ø§Ù„Ù…Ø¨Ù„Øº Ù…Ù† Ø§Ù„Ù…Ø­Ù„ ÙˆØ¥Ø¶Ø§ÙØªÙ‡ Ù„Ù„Ø®Ø²Ù†Ø© Ø§Ù„Ø±Ø¦ÙŠØ³ÙŠØ© ØªÙ„Ù‚Ø§Ø¦ÙŠÙ‹Ø§ ÙÙŠ Ù†ÙØ³ Ø§Ù„Ù„Ø­Ø¸Ø©. Ø§Ø³ØªØ®Ø¯Ù… Ø²Ø± Ø§Ù„ØªØµØ¯ÙŠØ± Ø£Ùˆ Ø§Ù„Ø·Ø¨Ø§Ø¹Ø© Ù„Ø¹Ù…Ù„ Ù†Ø³Ø®Ø© Ø§Ø­ØªÙŠØ§Ø·ÙŠØ© Ø£Ùˆ ØªÙ‚Ø±ÙŠØ± ÙˆØ±Ù‚ÙŠ.
         </p>
       </div>
     </section>
@@ -327,7 +333,7 @@
 <div class="toast" id="toast"></div>
 
 <script>
-/* ---------- Firebase: الإعداد ---------- */
+/* ---------- Firebase: Ø§Ù„Ø¥Ø¹Ø¯Ø§Ø¯ ---------- */
 const firebaseConfig = {
   apiKey: "AIzaSyD3c24lNCpdKqBb3ep-UCaxny_dcC8Vs_I",
   authDomain: "khazna-baae4.firebaseapp.com",
@@ -339,13 +345,13 @@ const firebaseConfig = {
 firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
 const db = firebase.firestore();
-db.enablePersistence({synchronizeTabs:true}).catch(()=>{ /* عادي لو المتصفح مش داعم */ });
+db.enablePersistence({synchronizeTabs:true}).catch(()=>{ /* Ø¹Ø§Ø¯ÙŠ Ù„Ùˆ Ø§Ù„Ù…ØªØµÙØ­ Ù…Ø´ Ø¯Ø§Ø¹Ù… */ });
 const stateDocRef = db.collection('khazna').doc('state');
 
 const ACCOUNT_META = {
-  main:   {name:'الخزنة الرئيسية', accent:'#B8912F'},
-  yousef: {name:'محل يوسف',        accent:'#276B4F'},
-  gudy:   {name:'محل جودي',        accent:'#0F2A33'},
+  main:   {name:'Ø§Ù„Ø®Ø²Ù†Ø© Ø§Ù„Ø±Ø¦ÙŠØ³ÙŠØ©', accent:'#B8912F'},
+  yousef: {name:'Ù…Ø­Ù„ ÙŠÙˆØ³Ù',        accent:'#276B4F'},
+  gudy:   {name:'Ù…Ø­Ù„ Ø¬ÙˆØ¯ÙŠ',        accent:'#0F2A33'},
 };
 
 const DEFAULT_STATE = {
@@ -377,7 +383,7 @@ function setSyncStatus(online){
   if(dot) dot.classList.toggle('offline', !online);
 }
 
-/* ---------- تسجيل الدخول ---------- */
+/* ---------- ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø¯Ø®ÙˆÙ„ ---------- */
 function showLogin(){
   document.getElementById('login-screen').classList.remove('hidden');
   document.getElementById('app-root').classList.add('hidden');
@@ -394,12 +400,12 @@ function loginError(msg){
 }
 
 const ERROR_MESSAGES = {
-  'auth/invalid-email': 'صيغة البريد الإلكتروني غير صحيحة',
-  'auth/user-not-found': 'الحساب غير موجود',
-  'auth/wrong-password': 'كلمة المرور غير صحيحة',
-  'auth/invalid-credential': 'البريد الإلكتروني أو كلمة المرور غير صحيحة',
-  'auth/too-many-requests': 'محاولات كثيرة، حاول بعد قليل',
-  'auth/network-request-failed': 'تحقق من اتصالك بالإنترنت',
+  'auth/invalid-email': 'ØµÙŠØºØ© Ø§Ù„Ø¨Ø±ÙŠØ¯ Ø§Ù„Ø¥Ù„ÙƒØªØ±ÙˆÙ†ÙŠ ØºÙŠØ± ØµØ­ÙŠØ­Ø©',
+  'auth/user-not-found': 'Ø§Ù„Ø­Ø³Ø§Ø¨ ØºÙŠØ± Ù…ÙˆØ¬ÙˆØ¯',
+  'auth/wrong-password': 'ÙƒÙ„Ù…Ø© Ø§Ù„Ù…Ø±ÙˆØ± ØºÙŠØ± ØµØ­ÙŠØ­Ø©',
+  'auth/invalid-credential': 'Ø§Ù„Ø¨Ø±ÙŠØ¯ Ø§Ù„Ø¥Ù„ÙƒØªØ±ÙˆÙ†ÙŠ Ø£Ùˆ ÙƒÙ„Ù…Ø© Ø§Ù„Ù…Ø±ÙˆØ± ØºÙŠØ± ØµØ­ÙŠØ­Ø©',
+  'auth/too-many-requests': 'Ù…Ø­Ø§ÙˆÙ„Ø§Øª ÙƒØ«ÙŠØ±Ø©ØŒ Ø­Ø§ÙˆÙ„ Ø¨Ø¹Ø¯ Ù‚Ù„ÙŠÙ„',
+  'auth/network-request-failed': 'ØªØ­Ù‚Ù‚ Ù…Ù† Ø§ØªØµØ§Ù„Ùƒ Ø¨Ø§Ù„Ø¥Ù†ØªØ±Ù†Øª',
 };
 
 document.getElementById('login-form').addEventListener('submit', async (e)=>{
@@ -408,13 +414,13 @@ document.getElementById('login-form').addEventListener('submit', async (e)=>{
   const email = document.getElementById('login-email').value.trim();
   const password = document.getElementById('login-password').value;
   const btn = document.getElementById('login-submit');
-  btn.textContent = 'جاري الدخول...';
+  btn.textContent = 'Ø¬Ø§Ø±ÙŠ Ø§Ù„Ø¯Ø®ÙˆÙ„...';
   try{
     await auth.signInWithEmailAndPassword(email, password);
   }catch(err){
-    loginError(ERROR_MESSAGES[err.code] || 'تعذر تسجيل الدخول، حاول مرة أخرى');
+    loginError(ERROR_MESSAGES[err.code] || 'ØªØ¹Ø°Ø± ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø¯Ø®ÙˆÙ„ØŒ Ø­Ø§ÙˆÙ„ Ù…Ø±Ø© Ø£Ø®Ø±Ù‰');
   }
-  btn.textContent = 'تسجيل الدخول';
+  btn.textContent = 'ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø¯Ø®ÙˆÙ„';
 });
 
 document.getElementById('btn-logout').addEventListener('click', ()=> auth.signOut());
@@ -429,9 +435,10 @@ auth.onAuthStateChanged((user)=>{
   }
 });
 
-/* ---------- المزامنة اللحظية مع Firestore ---------- */
+/* ---------- Ø§Ù„Ù…Ø²Ø§Ù…Ù†Ø© Ø§Ù„Ù„Ø­Ø¸ÙŠØ© Ù…Ø¹ Firestore ---------- */
 function attachStateListener(){
-  document.getElementById('report-month').value = monthStr();
+  document.getElementById('report-from').value = monthStr()+'-01';
+  document.getElementById('report-to').value = todayStr();
   unsubscribeSnapshot = stateDocRef.onSnapshot((doc)=>{
     setSyncStatus(true);
     if(doc.exists){
@@ -447,7 +454,7 @@ function attachStateListener(){
   }, (err)=>{
     console.error(err);
     setSyncStatus(false);
-    showToast('انقطع الاتصال بقاعدة البيانات، سيتم إعادة المحاولة تلقائيًا');
+    showToast('Ø§Ù†Ù‚Ø·Ø¹ Ø§Ù„Ø§ØªØµØ§Ù„ Ø¨Ù‚Ø§Ø¹Ø¯Ø© Ø§Ù„Ø¨ÙŠØ§Ù†Ø§ØªØŒ Ø³ÙŠØªÙ… Ø¥Ø¹Ø§Ø¯Ø© Ø§Ù„Ù…Ø­Ø§ÙˆÙ„Ø© ØªÙ„Ù‚Ø§Ø¦ÙŠÙ‹Ø§');
   });
 }
 
@@ -456,9 +463,9 @@ async function saveState(){
     await stateDocRef.set(state);
     setSyncStatus(true);
   }catch(e){
-    console.error('خطأ في الحفظ', e);
+    console.error('Ø®Ø·Ø£ ÙÙŠ Ø§Ù„Ø­ÙØ¸', e);
     setSyncStatus(false);
-    showToast('تعذر حفظ البيانات — تحقق من اتصال الإنترنت');
+    showToast('ØªØ¹Ø°Ø± Ø­ÙØ¸ Ø§Ù„Ø¨ÙŠØ§Ù†Ø§Øª â€” ØªØ­Ù‚Ù‚ Ù…Ù† Ø§ØªØµØ§Ù„ Ø§Ù„Ø¥Ù†ØªØ±Ù†Øª');
   }
 }
 
@@ -489,14 +496,14 @@ function totalAllBalance(){
 
 /* ---------- navigation ---------- */
 const titles = {
-  dashboard:['لوحة التحكم','نظرة عامة على أرصدة الخزنة والمحلات والعملاء'],
-  yousef:['محل يوسف','حركات ورصيد وعملاء محل يوسف'],
-  gudy:['محل جودي','حركات ورصيد وعملاء محل جودي'],
-  main:['الخزنة الرئيسية','حركات ورصيد الخزنة العامة وتحويلات المحلات'],
-  clients:['كل العملاء','إدارة أرصدة وحركات كل العملاء (عام أو مرتبط بمحل)'],
-  all:['كل المعاملات','سجل شامل لكل الحركات المالية'],
-  reports:['التقرير الشهري','ملخص الأرصدة والحركات لأي شهر مع إمكانية الطباعة'],
-  settings:['الإعدادات','الأرصدة الافتتاحية وإعدادات البرنامج'],
+  dashboard:['Ù„ÙˆØ­Ø© Ø§Ù„ØªØ­ÙƒÙ…','Ù†Ø¸Ø±Ø© Ø¹Ø§Ù…Ø© Ø¹Ù„Ù‰ Ø£Ø±ØµØ¯Ø© Ø§Ù„Ø®Ø²Ù†Ø© ÙˆØ§Ù„Ù…Ø­Ù„Ø§Øª ÙˆØ§Ù„Ø¹Ù…Ù„Ø§Ø¡'],
+  yousef:['Ù…Ø­Ù„ ÙŠÙˆØ³Ù','Ø­Ø±ÙƒØ§Øª ÙˆØ±ØµÙŠØ¯ ÙˆØ¹Ù…Ù„Ø§Ø¡ Ù…Ø­Ù„ ÙŠÙˆØ³Ù'],
+  gudy:['Ù…Ø­Ù„ Ø¬ÙˆØ¯ÙŠ','Ø­Ø±ÙƒØ§Øª ÙˆØ±ØµÙŠØ¯ ÙˆØ¹Ù…Ù„Ø§Ø¡ Ù…Ø­Ù„ Ø¬ÙˆØ¯ÙŠ'],
+  main:['Ø§Ù„Ø®Ø²Ù†Ø© Ø§Ù„Ø±Ø¦ÙŠØ³ÙŠØ©','Ø­Ø±ÙƒØ§Øª ÙˆØ±ØµÙŠØ¯ Ø§Ù„Ø®Ø²Ù†Ø© Ø§Ù„Ø¹Ø§Ù…Ø© ÙˆØªØ­ÙˆÙŠÙ„Ø§Øª Ø§Ù„Ù…Ø­Ù„Ø§Øª'],
+  clients:['ÙƒÙ„ Ø§Ù„Ø¹Ù…Ù„Ø§Ø¡','Ø¥Ø¯Ø§Ø±Ø© Ø£Ø±ØµØ¯Ø© ÙˆØ­Ø±ÙƒØ§Øª ÙƒÙ„ Ø§Ù„Ø¹Ù…Ù„Ø§Ø¡ (Ø¹Ø§Ù… Ø£Ùˆ Ù…Ø±ØªØ¨Ø· Ø¨Ù…Ø­Ù„)'],
+  all:['ÙƒÙ„ Ø§Ù„Ù…Ø¹Ø§Ù…Ù„Ø§Øª','Ø³Ø¬Ù„ Ø´Ø§Ù…Ù„ Ù„ÙƒÙ„ Ø§Ù„Ø­Ø±ÙƒØ§Øª Ø§Ù„Ù…Ø§Ù„ÙŠØ©'],
+  reports:['Ø§Ù„ØªÙ‚Ø§Ø±ÙŠØ±','Ù…Ù„Ø®Øµ Ø§Ù„Ø£Ø±ØµØ¯Ø© ÙˆØ§Ù„Ø­Ø±ÙƒØ§Øª Ø¨ÙŠÙ† Ø£ÙŠ ØªØ§Ø±ÙŠØ®ÙŠÙ† Ù…Ø¹ Ø¥Ù…ÙƒØ§Ù†ÙŠØ© Ø§Ù„Ø·Ø¨Ø§Ø¹Ø©'],
+  settings:['Ø§Ù„Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª','Ø§Ù„Ø£Ø±ØµØ¯Ø© Ø§Ù„Ø§ÙØªØªØ§Ø­ÙŠØ© ÙˆØ¥Ø¹Ø¯Ø§Ø¯Ø§Øª Ø§Ù„Ø¨Ø±Ù†Ø§Ù…Ø¬'],
 };
 
 document.getElementById('nav').addEventListener('click', (e)=>{
@@ -523,10 +530,10 @@ function renderDashboard(){
   document.getElementById('seal-total').textContent = fmt(total);
 
   const cards = [
-    {label:'الخزنة الرئيسية', amount:mainBal, accent:ACCOUNT_META.main.accent},
-    {label:'محل يوسف', amount:yBal, accent:ACCOUNT_META.yousef.accent, sub:clientCountLabel('yousef')},
-    {label:'محل جودي', amount:gBal, accent:ACCOUNT_META.gudy.accent, sub:clientCountLabel('gudy')},
-    {label:'إجمالي أرصدة العملاء', amount:clientsBal, accent:'#6B5B95', sub:(state.clients.length+' عميل إجمالًا')},
+    {label:'Ø§Ù„Ø®Ø²Ù†Ø© Ø§Ù„Ø±Ø¦ÙŠØ³ÙŠØ©', amount:mainBal, accent:ACCOUNT_META.main.accent},
+    {label:'Ù…Ø­Ù„ ÙŠÙˆØ³Ù', amount:yBal, accent:ACCOUNT_META.yousef.accent, sub:clientCountLabel('yousef')},
+    {label:'Ù…Ø­Ù„ Ø¬ÙˆØ¯ÙŠ', amount:gBal, accent:ACCOUNT_META.gudy.accent, sub:clientCountLabel('gudy')},
+    {label:'Ø¥Ø¬Ù…Ø§Ù„ÙŠ Ø£Ø±ØµØ¯Ø© Ø§Ù„Ø¹Ù…Ù„Ø§Ø¡', amount:clientsBal, accent:'#6B5B95', sub:(state.clients.length+' Ø¹Ù…ÙŠÙ„ Ø¥Ø¬Ù…Ø§Ù„Ù‹Ø§')},
   ];
   document.getElementById('dash-cards').innerHTML = cards.map(c=>`
     <div class="card" style="--accent:${c.accent}">
@@ -536,19 +543,19 @@ function renderDashboard(){
     </div>`).join('');
 
   const recent = [...state.transactions].sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id)).slice(0,6);
-  document.getElementById('dash-recent').innerHTML = recent.length ? renderTxTable(recent, false) : `<div class="empty">لا توجد معاملات مسجلة بعد</div>`;
+  document.getElementById('dash-recent').innerHTML = recent.length ? renderTxTable(recent, false) : `<div class="empty">Ù„Ø§ ØªÙˆØ¬Ø¯ Ù…Ø¹Ø§Ù…Ù„Ø§Øª Ù…Ø³Ø¬Ù„Ø© Ø¨Ø¹Ø¯</div>`;
 }
 function clientCountLabel(shopId){
   const n = state.clients.filter(c=>c.shopId===shopId).length;
-  return n + ' عميل بالمحل';
+  return n + ' Ø¹Ù…ÙŠÙ„ Ø¨Ø§Ù„Ù…Ø­Ù„';
 }
 
 function accountLabel(t){
   if(t.accountType==='client'){
     const c = state.clients.find(c=>c.id===t.clientId);
-    if(!c) return 'عميل محذوف';
-    const shopTag = c.shopId ? ' ('+ACCOUNT_META[c.shopId].name+')' : ' (عام)';
-    return 'عميل: '+c.name+shopTag;
+    if(!c) return 'Ø¹Ù…ÙŠÙ„ Ù…Ø­Ø°ÙˆÙ';
+    const shopTag = c.shopId ? ' ('+ACCOUNT_META[c.shopId].name+')' : ' (Ø¹Ø§Ù…)';
+    return 'Ø¹Ù…ÙŠÙ„: '+c.name+shopTag;
   }
   return ACCOUNT_META[t.accountType]?.name || t.accountType;
 }
@@ -565,27 +572,27 @@ function renderAccountPanel(accountType){
     <div class="paper">
       <div class="grid" style="margin-bottom:0;">
         <div class="card" style="--accent:${meta.accent}">
-          <div class="label">الرصيد الحالي</div>
+          <div class="label">Ø§Ù„Ø±ØµÙŠØ¯ Ø§Ù„Ø­Ø§Ù„ÙŠ</div>
           <div class="amount">${fmt(bal)}</div>
-          <div class="sub">الرصيد الافتتاحي: ${fmt(state.openings[accountType]||0)}</div>
+          <div class="sub">Ø§Ù„Ø±ØµÙŠØ¯ Ø§Ù„Ø§ÙØªØªØ§Ø­ÙŠ: ${fmt(state.openings[accountType]||0)}</div>
         </div>
       </div>
     </div>
 
     <div class="paper">
-      <h3 class="section-title">تسجيل حركة جديدة</h3>
+      <h3 class="section-title">ØªØ³Ø¬ÙŠÙ„ Ø­Ø±ÙƒØ© Ø¬Ø¯ÙŠØ¯Ø©</h3>
       <form class="inline-form" data-tx-form data-account="${accountType}">
         <div class="field">
-          <label>النوع</label>
+          <label>Ø§Ù„Ù†ÙˆØ¹</label>
           <select name="type" required>
-            <option value="in">توريد (إضافة)</option>
-            <option value="out">مصروف (خصم)</option>
+            <option value="in">ØªÙˆØ±ÙŠØ¯ (Ø¥Ø¶Ø§ÙØ©)</option>
+            <option value="out">Ù…ØµØ±ÙˆÙ (Ø®ØµÙ…)</option>
           </select>
         </div>
-        <div class="field"><label>المبلغ</label><input type="number" step="0.01" name="amount" placeholder="0.00" required></div>
-        <div class="field"><label>التاريخ</label><input type="date" name="date" value="${todayStr()}" required></div>
-        <div class="field grow-2"><label>البيان</label><input type="text" name="note" placeholder="سبب الحركة"></div>
-        <button class="btn btn-primary" type="submit">تسجيل</button>
+        <div class="field"><label>Ø§Ù„Ù…Ø¨Ù„Øº</label><input type="number" step="0.01" name="amount" placeholder="0.00" required></div>
+        <div class="field"><label>Ø§Ù„ØªØ§Ø±ÙŠØ®</label><input type="date" name="date" value="${todayStr()}" required></div>
+        <div class="field grow-2"><label>Ø§Ù„Ø¨ÙŠØ§Ù†</label><input type="text" name="note" placeholder="Ø³Ø¨Ø¨ Ø§Ù„Ø­Ø±ÙƒØ©"></div>
+        <button class="btn btn-primary" type="submit">ØªØ³Ø¬ÙŠÙ„</button>
       </form>
     </div>
   `;
@@ -593,21 +600,21 @@ function renderAccountPanel(accountType){
   if(isShop){
     html += `
     <div class="paper sub">
-      <h3 class="section-title">تحويل رصيد إلى الخزنة الرئيسية <small>يتم الخصم من ${meta.name} والإضافة للخزنة الرئيسية تلقائيًا</small></h3>
+      <h3 class="section-title">ØªØ­ÙˆÙŠÙ„ Ø±ØµÙŠØ¯ Ø¥Ù„Ù‰ Ø§Ù„Ø®Ø²Ù†Ø© Ø§Ù„Ø±Ø¦ÙŠØ³ÙŠØ© <small>ÙŠØªÙ… Ø§Ù„Ø®ØµÙ… Ù…Ù† ${meta.name} ÙˆØ§Ù„Ø¥Ø¶Ø§ÙØ© Ù„Ù„Ø®Ø²Ù†Ø© Ø§Ù„Ø±Ø¦ÙŠØ³ÙŠØ© ØªÙ„Ù‚Ø§Ø¦ÙŠÙ‹Ø§</small></h3>
       <form class="inline-form" data-transfer-form data-account="${accountType}">
-        <div class="field"><label>المبلغ</label><input type="number" step="0.01" name="amount" placeholder="0.00" required></div>
-        <div class="field"><label>التاريخ</label><input type="date" name="date" value="${todayStr()}" required></div>
-        <div class="field grow-2"><label>ملاحظة (اختياري)</label><input type="text" name="note" placeholder="مثال: توريد يومي"></div>
-        <button class="btn btn-transfer" type="submit">↩ تحويل للخزنة الرئيسية</button>
+        <div class="field"><label>Ø§Ù„Ù…Ø¨Ù„Øº</label><input type="number" step="0.01" name="amount" placeholder="0.00" required></div>
+        <div class="field"><label>Ø§Ù„ØªØ§Ø±ÙŠØ®</label><input type="date" name="date" value="${todayStr()}" required></div>
+        <div class="field grow-2"><label>Ù…Ù„Ø§Ø­Ø¸Ø© (Ø§Ø®ØªÙŠØ§Ø±ÙŠ)</label><input type="text" name="note" placeholder="Ù…Ø«Ø§Ù„: ØªÙˆØ±ÙŠØ¯ ÙŠÙˆÙ…ÙŠ"></div>
+        <button class="btn btn-transfer" type="submit">â†© ØªØ­ÙˆÙŠÙ„ Ù„Ù„Ø®Ø²Ù†Ø© Ø§Ù„Ø±Ø¦ÙŠØ³ÙŠØ©</button>
       </form>
     </div>
 
     <div class="paper">
-      <h3 class="section-title">عملاء ${meta.name}</h3>
+      <h3 class="section-title">Ø¹Ù…Ù„Ø§Ø¡ ${meta.name}</h3>
       <form class="inline-form" data-shop-client-form data-shop="${accountType}" style="margin-bottom:16px;">
-        <div class="field grow-2"><label>اسم العميل</label><input type="text" name="name" placeholder="اسم العميل" required></div>
-        <div class="field"><label>الرصيد الافتتاحي</label><input type="number" step="0.01" name="opening" value="0"></div>
-        <button class="btn btn-primary" type="submit">إضافة عميل للمحل</button>
+        <div class="field grow-2"><label>Ø§Ø³Ù… Ø§Ù„Ø¹Ù…ÙŠÙ„</label><input type="text" name="name" placeholder="Ø§Ø³Ù… Ø§Ù„Ø¹Ù…ÙŠÙ„" required></div>
+        <div class="field"><label>Ø§Ù„Ø±ØµÙŠØ¯ Ø§Ù„Ø§ÙØªØªØ§Ø­ÙŠ</label><input type="number" step="0.01" name="opening" value="0"></div>
+        <button class="btn btn-primary" type="submit">Ø¥Ø¶Ø§ÙØ© Ø¹Ù…ÙŠÙ„ Ù„Ù„Ù…Ø­Ù„</button>
       </form>
       <div class="clients-list" id="shop-clients-${accountType}"></div>
       <div id="shop-client-detail-${accountType}" style="margin-top:16px;"></div>
@@ -616,7 +623,7 @@ function renderAccountPanel(accountType){
 
   html += `
     <div class="paper">
-      <h3 class="section-title">سجل الحركات</h3>
+      <h3 class="section-title">Ø³Ø¬Ù„ Ø§Ù„Ø­Ø±ÙƒØ§Øª</h3>
       ${renderTxTable(txs, true)}
     </div>`;
 
@@ -630,16 +637,16 @@ function renderShopClients(shopId){
   const list = document.getElementById('shop-clients-'+shopId);
   const clients = state.clients.filter(c=>c.shopId===shopId);
   if(!clients.length){
-    list.innerHTML = `<div class="empty">لا يوجد عملاء مسجلين لهذا المحل بعد</div>`;
+    list.innerHTML = `<div class="empty">Ù„Ø§ ÙŠÙˆØ¬Ø¯ Ø¹Ù…Ù„Ø§Ø¡ Ù…Ø³Ø¬Ù„ÙŠÙ† Ù„Ù‡Ø°Ø§ Ø§Ù„Ù…Ø­Ù„ Ø¨Ø¹Ø¯</div>`;
   }else{
     list.innerHTML = clients.map(c=>{
       const bal = balanceForAccount('client', c.id);
       return `<div class="client-row">
-        <div><div class="name">${c.name}</div><div style="font-size:11.5px;color:var(--ink-soft);">رصيد افتتاحي: ${fmt(c.opening)}</div></div>
+        <div><div class="name">${c.name}</div><div style="font-size:11.5px;color:var(--ink-soft);">Ø±ØµÙŠØ¯ Ø§ÙØªØªØ§Ø­ÙŠ: ${fmt(c.opening)}</div></div>
         <div style="display:flex;align-items:center;gap:12px;">
           <div class="bal" style="color:${bal>=0?'var(--green)':'var(--red)'}">${fmt(bal)}</div>
-          <button class="btn btn-ghost btn-sm" data-view-shop-client="${c.id}" data-shop="${shopId}">عرض الحركات</button>
-          <button class="btn btn-danger" data-delete-client="${c.id}">حذف</button>
+          <button class="btn btn-ghost btn-sm" data-view-shop-client="${c.id}" data-shop="${shopId}">Ø¹Ø±Ø¶ Ø§Ù„Ø­Ø±ÙƒØ§Øª</button>
+          <button class="btn btn-danger" data-delete-client="${c.id}">Ø­Ø°Ù</button>
         </div>
       </div>`;
     }).join('');
@@ -656,22 +663,22 @@ function renderClientDetailInto(clientId, containerId){
   const txs = txForAccount('client', c.id).sort((a,b)=>b.date.localeCompare(a.date));
   box.innerHTML = `
     <div class="paper sub">
-      <h3 class="section-title">حركات العميل: ${c.name}</h3>
+      <h3 class="section-title">Ø­Ø±ÙƒØ§Øª Ø§Ù„Ø¹Ù…ÙŠÙ„: ${c.name}</h3>
       <div class="grid" style="margin-bottom:16px;">
-        <div class="card" style="--accent:#6B5B95"><div class="label">الرصيد الحالي</div><div class="amount">${fmt(bal)}</div></div>
+        <div class="card" style="--accent:#6B5B95"><div class="label">Ø§Ù„Ø±ØµÙŠØ¯ Ø§Ù„Ø­Ø§Ù„ÙŠ</div><div class="amount">${fmt(bal)}</div></div>
       </div>
       <form class="inline-form" data-tx-form data-account="client" data-client-id="${c.id}">
         <div class="field">
-          <label>النوع</label>
+          <label>Ø§Ù„Ù†ÙˆØ¹</label>
           <select name="type" required>
-            <option value="in">توريد (العميل دفع)</option>
-            <option value="out">مصروف (صرف للعميل)</option>
+            <option value="in">ØªÙˆØ±ÙŠØ¯ (Ø§Ù„Ø¹Ù…ÙŠÙ„ Ø¯ÙØ¹)</option>
+            <option value="out">Ù…ØµØ±ÙˆÙ (ØµØ±Ù Ù„Ù„Ø¹Ù…ÙŠÙ„)</option>
           </select>
         </div>
-        <div class="field"><label>المبلغ</label><input type="number" step="0.01" name="amount" placeholder="0.00" required></div>
-        <div class="field"><label>التاريخ</label><input type="date" name="date" value="${todayStr()}" required></div>
-        <div class="field grow-2"><label>البيان</label><input type="text" name="note" placeholder="سبب الحركة"></div>
-        <button class="btn btn-primary" type="submit">تسجيل</button>
+        <div class="field"><label>Ø§Ù„Ù…Ø¨Ù„Øº</label><input type="number" step="0.01" name="amount" placeholder="0.00" required></div>
+        <div class="field"><label>Ø§Ù„ØªØ§Ø±ÙŠØ®</label><input type="date" name="date" value="${todayStr()}" required></div>
+        <div class="field grow-2"><label>Ø§Ù„Ø¨ÙŠØ§Ù†</label><input type="text" name="note" placeholder="Ø³Ø¨Ø¨ Ø§Ù„Ø­Ø±ÙƒØ©"></div>
+        <button class="btn btn-primary" type="submit">ØªØ³Ø¬ÙŠÙ„</button>
       </form>
       <div style="margin-top:16px;">${renderTxTable(txs, true)}</div>
     </div>`;
@@ -679,28 +686,28 @@ function renderClientDetailInto(clientId, containerId){
 
 /* ---------- render: tx table (shared) ---------- */
 function renderTxTable(txs, hideAccountCol){
-  if(!txs.length) return `<div class="empty">لا توجد حركات مسجلة</div>`;
+  if(!txs.length) return `<div class="empty">Ù„Ø§ ØªÙˆØ¬Ø¯ Ø­Ø±ÙƒØ§Øª Ù…Ø³Ø¬Ù„Ø©</div>`;
   return `
     <table>
       <thead><tr>
-        <th>التاريخ</th>
-        ${hideAccountCol?'':'<th>الحساب</th>'}
-        <th>النوع</th><th>البيان</th><th>المبلغ</th><th></th>
+        <th>Ø§Ù„ØªØ§Ø±ÙŠØ®</th>
+        ${hideAccountCol?'':'<th>Ø§Ù„Ø­Ø³Ø§Ø¨</th>'}
+        <th>Ø§Ù„Ù†ÙˆØ¹</th><th>Ø§Ù„Ø¨ÙŠØ§Ù†</th><th>Ø§Ù„Ù…Ø¨Ù„Øº</th><th></th>
       </tr></thead>
       <tbody>
         ${txs.map(t=>{
           const isTransfer = t.kind==='transfer';
           const tagClass = isTransfer ? 'transfer' : t.type;
-          const tagLabel = isTransfer ? 'تحويل' : (t.type==='in'?'توريد':'مصروف');
+          const tagLabel = isTransfer ? 'ØªØ­ÙˆÙŠÙ„' : (t.type==='in'?'ØªÙˆØ±ÙŠØ¯':'Ù…ØµØ±ÙˆÙ');
           const color = isTransfer ? 'var(--blue)' : (t.type==='in'?'var(--green)':'var(--red)');
           return `
           <tr data-tx-id="${t.id}">
             <td>${t.date}</td>
             ${hideAccountCol?'':`<td>${accountLabel(t)}</td>`}
             <td><span class="tag ${tagClass}">${tagLabel}</span></td>
-            <td>${t.note||'—'}</td>
+            <td>${t.note||'â€”'}</td>
             <td><span class="amt-mono" style="color:${color}">${t.type==='in'?'+':'-'}${fmt(t.amount)}</span></td>
-            <td class="row-actions"><button class="btn btn-danger" data-delete-tx="${t.id}">حذف</button></td>
+            <td class="row-actions"><button class="btn btn-danger" data-delete-tx="${t.id}">Ø­Ø°Ù</button></td>
           </tr>`;
         }).join('')}
       </tbody>
@@ -711,17 +718,17 @@ function renderTxTable(txs, hideAccountCol){
 function renderAllClients(){
   const list = document.getElementById('clients-list-all');
   if(!state.clients.length){
-    list.innerHTML = `<div class="empty">لا يوجد عملاء بعد. أضف عميلًا من النموذج أعلاه.</div>`;
+    list.innerHTML = `<div class="empty">Ù„Ø§ ÙŠÙˆØ¬Ø¯ Ø¹Ù…Ù„Ø§Ø¡ Ø¨Ø¹Ø¯. Ø£Ø¶Ù Ø¹Ù…ÙŠÙ„Ù‹Ø§ Ù…Ù† Ø§Ù„Ù†Ù…ÙˆØ°Ø¬ Ø£Ø¹Ù„Ø§Ù‡.</div>`;
   }else{
     list.innerHTML = state.clients.map(c=>{
       const bal = balanceForAccount('client', c.id);
-      const shopTag = c.shopId ? `<span class="shop-badge">${ACCOUNT_META[c.shopId].name}</span>` : `<span class="shop-badge" style="background:#E2E2E2;color:#666;">عام</span>`;
+      const shopTag = c.shopId ? `<span class="shop-badge">${ACCOUNT_META[c.shopId].name}</span>` : `<span class="shop-badge" style="background:#E2E2E2;color:#666;">Ø¹Ø§Ù…</span>`;
       return `<div class="client-row">
-        <div><div class="name">${c.name} ${shopTag}</div><div style="font-size:11.5px;color:var(--ink-soft);">رصيد افتتاحي: ${fmt(c.opening)}</div></div>
+        <div><div class="name">${c.name} ${shopTag}</div><div style="font-size:11.5px;color:var(--ink-soft);">Ø±ØµÙŠØ¯ Ø§ÙØªØªØ§Ø­ÙŠ: ${fmt(c.opening)}</div></div>
         <div style="display:flex;align-items:center;gap:12px;">
           <div class="bal" style="color:${bal>=0?'var(--green)':'var(--red)'}">${fmt(bal)}</div>
-          <button class="btn btn-ghost btn-sm" data-view-client-all="${c.id}">عرض الحركات</button>
-          <button class="btn btn-danger" data-delete-client="${c.id}">حذف</button>
+          <button class="btn btn-ghost btn-sm" data-view-client-all="${c.id}">Ø¹Ø±Ø¶ Ø§Ù„Ø­Ø±ÙƒØ§Øª</button>
+          <button class="btn btn-danger" data-delete-client="${c.id}">Ø­Ø°Ù</button>
         </div>
       </div>`;
     }).join('');
@@ -732,11 +739,11 @@ function renderAllClients(){
 function populateAccountFilter(){
   const sel = document.getElementById('filter-account');
   const current = sel.value;
-  let opts = `<option value="">كل الحسابات</option>
-    <option value="main">الخزنة الرئيسية</option>
-    <option value="yousef">محل يوسف</option>
-    <option value="gudy">محل جودي</option>`;
-  state.clients.forEach(c=> opts += `<option value="client:${c.id}">عميل: ${c.name}</option>`);
+  let opts = `<option value="">ÙƒÙ„ Ø§Ù„Ø­Ø³Ø§Ø¨Ø§Øª</option>
+    <option value="main">Ø§Ù„Ø®Ø²Ù†Ø© Ø§Ù„Ø±Ø¦ÙŠØ³ÙŠØ©</option>
+    <option value="yousef">Ù…Ø­Ù„ ÙŠÙˆØ³Ù</option>
+    <option value="gudy">Ù…Ø­Ù„ Ø¬ÙˆØ¯ÙŠ</option>`;
+  state.clients.forEach(c=> opts += `<option value="client:${c.id}">Ø¹Ù…ÙŠÙ„: ${c.name}</option>`);
   sel.innerHTML = opts;
   sel.value = current;
 }
@@ -764,47 +771,60 @@ function renderAllTx(){
   document.getElementById('all-tx-table').innerHTML = renderTxTable(getFilteredTx(), false);
 }
 
-/* ---------- monthly report ---------- */
-function computeReportRow(label, accountType, clientId, monthVal){
-  const monthStart = monthVal + '-01';
-  const [y,m] = monthVal.split('-').map(Number);
-  const nextMonth = m===12 ? (y+1)+'-01-01' : y+'-'+String(m+1).padStart(2,'0')+'-01';
-  const opening = balanceForAccount(accountType, clientId, monthStart);
-  const txs = txForAccount(accountType, clientId).filter(t=>t.date>=monthStart && t.date<nextMonth);
+/* ---------- ØªÙ‚Ø±ÙŠØ± Ø¨ÙŠÙ† ØªØ§Ø±ÙŠØ®ÙŠÙ† ---------- */
+function nextDayStr(dateStr){
+  const d = new Date(dateStr+'T00:00:00');
+  d.setDate(d.getDate()+1);
+  return d.toISOString().slice(0,10);
+}
+
+function computeReportRow(label, accountType, clientId, dateFrom, dateToInclusive){
+  const dateToExclusive = nextDayStr(dateToInclusive);
+  const opening = balanceForAccount(accountType, clientId, dateFrom);
+  const txs = txForAccount(accountType, clientId).filter(t=>t.date>=dateFrom && t.date<dateToExclusive);
   const inTotal = txs.filter(t=>t.type==='in').reduce((s,t)=>s+Number(t.amount),0);
   const outTotal = txs.filter(t=>t.type==='out').reduce((s,t)=>s+Number(t.amount),0);
   const closing = opening + inTotal - outTotal;
   return {label, opening, inTotal, outTotal, closing};
 }
 
-function buildReportRows(monthVal){
+function buildReportRows(dateFrom, dateTo){
   const rows = [];
-  rows.push(computeReportRow(ACCOUNT_META.main.name, 'main', null, monthVal));
-  rows.push(computeReportRow(ACCOUNT_META.yousef.name, 'yousef', null, monthVal));
+  rows.push(computeReportRow(ACCOUNT_META.main.name, 'main', null, dateFrom, dateTo));
+  rows.push(computeReportRow(ACCOUNT_META.yousef.name, 'yousef', null, dateFrom, dateTo));
   state.clients.filter(c=>c.shopId==='yousef').forEach(c=>{
-    rows.push(computeReportRow('— عميل: '+c.name, 'client', c.id, monthVal));
+    rows.push(computeReportRow('â€” Ø¹Ù…ÙŠÙ„: '+c.name, 'client', c.id, dateFrom, dateTo));
   });
-  rows.push(computeReportRow(ACCOUNT_META.gudy.name, 'gudy', null, monthVal));
+  rows.push(computeReportRow(ACCOUNT_META.gudy.name, 'gudy', null, dateFrom, dateTo));
   state.clients.filter(c=>c.shopId==='gudy').forEach(c=>{
-    rows.push(computeReportRow('— عميل: '+c.name, 'client', c.id, monthVal));
+    rows.push(computeReportRow('â€” Ø¹Ù…ÙŠÙ„: '+c.name, 'client', c.id, dateFrom, dateTo));
   });
   state.clients.filter(c=>!c.shopId).forEach(c=>{
-    rows.push(computeReportRow('عميل عام: '+c.name, 'client', c.id, monthVal));
+    rows.push(computeReportRow('Ø¹Ù…ÙŠÙ„ Ø¹Ø§Ù…: '+c.name, 'client', c.id, dateFrom, dateTo));
   });
   return rows;
 }
 
+function getReportRange(){
+  let from = document.getElementById('report-from').value;
+  let to = document.getElementById('report-to').value;
+  if(!from) from = monthStr()+'-01';
+  if(!to) to = todayStr();
+  if(from > to){ const tmp = from; from = to; to = tmp; }
+  return {from, to};
+}
+
 function renderReport(){
-  const monthVal = document.getElementById('report-month').value || monthStr();
-  const rows = buildReportRows(monthVal);
+  const {from, to} = getReportRange();
+  const rows = buildReportRows(from, to);
   const totals = rows.reduce((acc,r)=>{
     acc.opening+=r.opening; acc.inTotal+=r.inTotal; acc.outTotal+=r.outTotal; acc.closing+=r.closing; return acc;
   }, {opening:0,inTotal:0,outTotal:0,closing:0});
 
   document.getElementById('report-output').innerHTML = `
-    <h3 class="section-title">تقرير شهر ${monthVal}</h3>
+    <h3 class="section-title">ØªÙ‚Ø±ÙŠØ± Ù…Ù† ${from} Ø¥Ù„Ù‰ ${to}</h3>
     <table class="report-table">
-      <thead><tr><th>الحساب</th><th>رصيد أول المدة</th><th>إجمالي توريد</th><th>إجمالي مصروف</th><th>رصيد آخر المدة</th></tr></thead>
+      <thead><tr><th>Ø§Ù„Ø­Ø³Ø§Ø¨</th><th>Ø±ØµÙŠØ¯ Ø£ÙˆÙ„ Ø§Ù„Ù…Ø¯Ø©</th><th>Ø¥Ø¬Ù…Ø§Ù„ÙŠ ØªÙˆØ±ÙŠØ¯</th><th>Ø¥Ø¬Ù…Ø§Ù„ÙŠ Ù…ØµØ±ÙˆÙ</th><th>Ø±ØµÙŠØ¯ Ø¢Ø®Ø± Ø§Ù„Ù…Ø¯Ø©</th></tr></thead>
       <tbody>
         ${rows.map(r=>`<tr>
           <td>${r.label}</td>
@@ -815,7 +835,7 @@ function renderReport(){
         </tr>`).join('')}
       </tbody>
       <tfoot>
-        <tr><td>الإجمالي العام</td>
+        <tr><td>Ø§Ù„Ø¥Ø¬Ù…Ø§Ù„ÙŠ Ø§Ù„Ø¹Ø§Ù…</td>
           <td class="amt-mono">${fmt(totals.opening)}</td>
           <td class="amt-mono" style="color:var(--green)">${fmt(totals.inTotal)}</td>
           <td class="amt-mono" style="color:var(--red)">${fmt(totals.outTotal)}</td>
@@ -843,9 +863,9 @@ function openPrintWindow(title, bodyHtml){
       @media print{ .no-print{display:none;} }
     </style></head><body>
     <h1>${title}</h1>
-    <div class="meta">تاريخ الطباعة: ${new Date().toLocaleString('ar-EG')}</div>
+    <div class="meta">ØªØ§Ø±ÙŠØ® Ø§Ù„Ø·Ø¨Ø§Ø¹Ø©: ${new Date().toLocaleString('ar-EG')}</div>
     ${bodyHtml}
-    <div class="footer">تصميم: أحمد حاتم — ت: 01022329648</div>
+    <div class="footer">ØªØµÙ…ÙŠÙ…: Ø£Ø­Ù…Ø¯ Ø­Ø§ØªÙ… â€” Øª: 01022329648</div>
     <script>window.onload=()=>window.print();<\/script>
     </body></html>`);
   w.document.close();
@@ -855,23 +875,23 @@ function printAllTransactions(){
   const txs = getFilteredTx();
   const rows = txs.map(t=>`<tr>
     <td>${t.date}</td><td>${accountLabel(t)}</td>
-    <td>${t.kind==='transfer'?'تحويل':(t.type==='in'?'توريد':'مصروف')}</td>
-    <td>${t.note||'—'}</td><td>${(t.type==='in'?'+':'-')+fmt(t.amount)}</td>
+    <td>${t.kind==='transfer'?'ØªØ­ÙˆÙŠÙ„':(t.type==='in'?'ØªÙˆØ±ÙŠØ¯':'Ù…ØµØ±ÙˆÙ')}</td>
+    <td>${t.note||'â€”'}</td><td>${(t.type==='in'?'+':'-')+fmt(t.amount)}</td>
   </tr>`).join('');
-  const html = `<table><thead><tr><th>التاريخ</th><th>الحساب</th><th>النوع</th><th>البيان</th><th>المبلغ</th></tr></thead><tbody>${rows}</tbody></table>`;
-  openPrintWindow('كشف المعاملات', html);
+  const html = `<table><thead><tr><th>Ø§Ù„ØªØ§Ø±ÙŠØ®</th><th>Ø§Ù„Ø­Ø³Ø§Ø¨</th><th>Ø§Ù„Ù†ÙˆØ¹</th><th>Ø§Ù„Ø¨ÙŠØ§Ù†</th><th>Ø§Ù„Ù…Ø¨Ù„Øº</th></tr></thead><tbody>${rows}</tbody></table>`;
+  openPrintWindow('ÙƒØ´Ù Ø§Ù„Ù…Ø¹Ø§Ù…Ù„Ø§Øª', html);
 }
 
 function printReport(){
-  const monthVal = document.getElementById('report-month').value || monthStr();
-  const rows = buildReportRows(monthVal);
+  const {from, to} = getReportRange();
+  const rows = buildReportRows(from, to);
   const totals = rows.reduce((acc,r)=>{acc.opening+=r.opening;acc.inTotal+=r.inTotal;acc.outTotal+=r.outTotal;acc.closing+=r.closing;return acc;},{opening:0,inTotal:0,outTotal:0,closing:0});
   const body = `<table>
-    <thead><tr><th>الحساب</th><th>رصيد أول المدة</th><th>إجمالي توريد</th><th>إجمالي مصروف</th><th>رصيد آخر المدة</th></tr></thead>
+    <thead><tr><th>Ø§Ù„Ø­Ø³Ø§Ø¨</th><th>Ø±ØµÙŠØ¯ Ø£ÙˆÙ„ Ø§Ù„Ù…Ø¯Ø©</th><th>Ø¥Ø¬Ù…Ø§Ù„ÙŠ ØªÙˆØ±ÙŠØ¯</th><th>Ø¥Ø¬Ù…Ø§Ù„ÙŠ Ù…ØµØ±ÙˆÙ</th><th>Ø±ØµÙŠØ¯ Ø¢Ø®Ø± Ø§Ù„Ù…Ø¯Ø©</th></tr></thead>
     <tbody>${rows.map(r=>`<tr><td>${r.label}</td><td>${fmt(r.opening)}</td><td>${fmt(r.inTotal)}</td><td>${fmt(r.outTotal)}</td><td>${fmt(r.closing)}</td></tr>`).join('')}</tbody>
-    <tfoot><tr><td>الإجمالي العام</td><td>${fmt(totals.opening)}</td><td>${fmt(totals.inTotal)}</td><td>${fmt(totals.outTotal)}</td><td>${fmt(totals.closing)}</td></tr></tfoot>
+    <tfoot><tr><td>Ø§Ù„Ø¥Ø¬Ù…Ø§Ù„ÙŠ Ø§Ù„Ø¹Ø§Ù…</td><td>${fmt(totals.opening)}</td><td>${fmt(totals.inTotal)}</td><td>${fmt(totals.outTotal)}</td><td>${fmt(totals.closing)}</td></tr></tfoot>
   </table>`;
-  openPrintWindow('التقرير الشهري — '+monthVal, body);
+  openPrintWindow('Ø§Ù„ØªÙ‚Ø±ÙŠØ± Ù…Ù† '+from+' Ø¥Ù„Ù‰ '+to, body);
 }
 
 /* ---------- settings ---------- */
@@ -903,7 +923,7 @@ document.addEventListener('submit', async (e)=>{
     const clientId = form.dataset.clientId || null;
     const fd = new FormData(form);
     const amount = Number(fd.get('amount'));
-    if(!amount || amount<=0){ showToast('من فضلك أدخل مبلغًا صحيحًا'); return; }
+    if(!amount || amount<=0){ showToast('Ù…Ù† ÙØ¶Ù„Ùƒ Ø£Ø¯Ø®Ù„ Ù…Ø¨Ù„ØºÙ‹Ø§ ØµØ­ÙŠØ­Ù‹Ø§'); return; }
     state.transactions.push({
       id: uid(), accountType, clientId, type: fd.get('type'), kind:'normal',
       amount, date: fd.get('date'), note: fd.get('note')||''
@@ -913,7 +933,7 @@ document.addEventListener('submit', async (e)=>{
     const dateInput = form.querySelector('[name="date"]');
     if(dateInput) dateInput.value = todayStr();
     renderAll();
-    showToast('تم تسجيل الحركة بنجاح');
+    showToast('ØªÙ… ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø­Ø±ÙƒØ© Ø¨Ù†Ø¬Ø§Ø­');
     return;
   }
 
@@ -924,18 +944,18 @@ document.addEventListener('submit', async (e)=>{
     const accountType = form.dataset.account;
     const fd = new FormData(form);
     const amount = Number(fd.get('amount'));
-    if(!amount || amount<=0){ showToast('من فضلك أدخل مبلغًا صحيحًا'); return; }
+    if(!amount || amount<=0){ showToast('Ù…Ù† ÙØ¶Ù„Ùƒ Ø£Ø¯Ø®Ù„ Ù…Ø¨Ù„ØºÙ‹Ø§ ØµØ­ÙŠØ­Ù‹Ø§'); return; }
     const date = fd.get('date');
     const note = fd.get('note')||'';
     const gid = uid();
     const shopName = ACCOUNT_META[accountType].name;
-    state.transactions.push({id:uid(), accountType, clientId:null, type:'out', kind:'transfer', transferGroup:gid, amount, date, note: 'تحويل إلى الخزنة الرئيسية'+(note?' - '+note:'')});
-    state.transactions.push({id:uid(), accountType:'main', clientId:null, type:'in', kind:'transfer', transferGroup:gid, amount, date, note: 'تحويل من '+shopName+(note?' - '+note:'')});
+    state.transactions.push({id:uid(), accountType, clientId:null, type:'out', kind:'transfer', transferGroup:gid, amount, date, note: 'ØªØ­ÙˆÙŠÙ„ Ø¥Ù„Ù‰ Ø§Ù„Ø®Ø²Ù†Ø© Ø§Ù„Ø±Ø¦ÙŠØ³ÙŠØ©'+(note?' - '+note:'')});
+    state.transactions.push({id:uid(), accountType:'main', clientId:null, type:'in', kind:'transfer', transferGroup:gid, amount, date, note: 'ØªØ­ÙˆÙŠÙ„ Ù…Ù† '+shopName+(note?' - '+note:'')});
     await saveState();
     form.reset();
     form.querySelector('[name="date"]').value = todayStr();
     renderAll();
-    showToast('تم التحويل إلى الخزنة الرئيسية تلقائيًا');
+    showToast('ØªÙ… Ø§Ù„ØªØ­ÙˆÙŠÙ„ Ø¥Ù„Ù‰ Ø§Ù„Ø®Ø²Ù†Ø© Ø§Ù„Ø±Ø¦ÙŠØ³ÙŠØ© ØªÙ„Ù‚Ø§Ø¦ÙŠÙ‹Ø§');
     return;
   }
 
@@ -946,12 +966,12 @@ document.addEventListener('submit', async (e)=>{
     const shopId = form.dataset.shop;
     const fd = new FormData(form);
     const name = (fd.get('name')||'').trim();
-    if(!name){ showToast('اكتب اسم العميل'); return; }
+    if(!name){ showToast('Ø§ÙƒØªØ¨ Ø§Ø³Ù… Ø§Ù„Ø¹Ù…ÙŠÙ„'); return; }
     state.clients.push({id:uid(), name, opening:Number(fd.get('opening'))||0, shopId});
     await saveState();
     form.reset();
     renderAll();
-    showToast('تم إضافة العميل لمحل '+ACCOUNT_META[shopId].name);
+    showToast('ØªÙ… Ø¥Ø¶Ø§ÙØ© Ø§Ù„Ø¹Ù…ÙŠÙ„ Ù„Ù…Ø­Ù„ '+ACCOUNT_META[shopId].name);
     return;
   }
 
@@ -961,13 +981,13 @@ document.addEventListener('submit', async (e)=>{
     const name = document.getElementById('new-client-name').value.trim();
     const opening = Number(document.getElementById('new-client-opening').value)||0;
     const shopId = document.getElementById('new-client-shop').value || null;
-    if(!name){ showToast('اكتب اسم العميل'); return; }
+    if(!name){ showToast('Ø§ÙƒØªØ¨ Ø§Ø³Ù… Ø§Ù„Ø¹Ù…ÙŠÙ„'); return; }
     state.clients.push({id:uid(), name, opening, shopId});
     await saveState();
     e.target.reset();
     document.getElementById('new-client-opening').value = 0;
     renderAll();
-    showToast('تم إضافة العميل');
+    showToast('ØªÙ… Ø¥Ø¶Ø§ÙØ© Ø§Ù„Ø¹Ù…ÙŠÙ„');
     return;
   }
 
@@ -978,7 +998,7 @@ document.addEventListener('submit', async (e)=>{
     state.openings.gudy = Number(document.getElementById('opening-gudy').value)||0;
     await saveState();
     renderAll();
-    showToast('تم حفظ الأرصدة الافتتاحية');
+    showToast('ØªÙ… Ø­ÙØ¸ Ø§Ù„Ø£Ø±ØµØ¯Ø© Ø§Ù„Ø§ÙØªØªØ§Ø­ÙŠØ©');
     return;
   }
 
@@ -995,7 +1015,7 @@ document.addEventListener('click', async (e)=>{
     const id = delTx.dataset.deleteTx;
     const tx = state.transactions.find(t=>t.id===id);
     const isLinked = tx && tx.kind==='transfer' && tx.transferGroup;
-    const msg = isLinked ? 'هذه حركة تحويل مرتبطة بالخزنة الرئيسية، سيتم حذف الحركتين معًا. هل تريد المتابعة؟' : 'هل تريد حذف هذه الحركة؟';
+    const msg = isLinked ? 'Ù‡Ø°Ù‡ Ø­Ø±ÙƒØ© ØªØ­ÙˆÙŠÙ„ Ù…Ø±ØªØ¨Ø·Ø© Ø¨Ø§Ù„Ø®Ø²Ù†Ø© Ø§Ù„Ø±Ø¦ÙŠØ³ÙŠØ©ØŒ Ø³ÙŠØªÙ… Ø­Ø°Ù Ø§Ù„Ø­Ø±ÙƒØªÙŠÙ† Ù…Ø¹Ù‹Ø§. Ù‡Ù„ ØªØ±ÙŠØ¯ Ø§Ù„Ù…ØªØ§Ø¨Ø¹Ø©ØŸ' : 'Ù‡Ù„ ØªØ±ÙŠØ¯ Ø­Ø°Ù Ù‡Ø°Ù‡ Ø§Ù„Ø­Ø±ÙƒØ©ØŸ';
     if(confirm(msg)){
       if(isLinked){
         state.transactions = state.transactions.filter(t=>t.transferGroup!==tx.transferGroup);
@@ -1004,7 +1024,7 @@ document.addEventListener('click', async (e)=>{
       }
       await saveState();
       renderAll();
-      showToast('تم الحذف');
+      showToast('ØªÙ… Ø§Ù„Ø­Ø°Ù');
     }
     return;
   }
@@ -1022,12 +1042,12 @@ document.addEventListener('click', async (e)=>{
   const delClient = e.target.closest('[data-delete-client]');
   if(delClient){
     const id = delClient.dataset.deleteClient;
-    if(confirm('سيتم حذف العميل وكل حركاته المسجلة. هل أنت متأكد؟')){
+    if(confirm('Ø³ÙŠØªÙ… Ø­Ø°Ù Ø§Ù„Ø¹Ù…ÙŠÙ„ ÙˆÙƒÙ„ Ø­Ø±ÙƒØ§ØªÙ‡ Ø§Ù„Ù…Ø³Ø¬Ù„Ø©. Ù‡Ù„ Ø£Ù†Øª Ù…ØªØ£ÙƒØ¯ØŸ')){
       state.clients = state.clients.filter(c=>c.id!==id);
       state.transactions = state.transactions.filter(t=>!(t.accountType==='client' && t.clientId===id));
       await saveState();
       renderAll();
-      showToast('تم حذف العميل');
+      showToast('ØªÙ… Ø­Ø°Ù Ø§Ù„Ø¹Ù…ÙŠÙ„');
     }
     return;
   }
@@ -1040,6 +1060,8 @@ document.addEventListener('click', async (e)=>{
     return;
   }
   if(e.target.id === 'btn-export-csv'){ exportCSV(); return; }
+  if(e.target.id === 'btn-export-excel'){ exportExcel(); return; }
+  if(e.target.id === 'btn-export-report-excel'){ exportReportExcel(); return; }
   if(e.target.id === 'btn-print-all'){ printAllTransactions(); return; }
   if(e.target.id === 'btn-print-report'){ printReport(); return; }
 });
@@ -1051,19 +1073,56 @@ document.addEventListener('change', (e)=>{
 });
 
 function exportCSV(){
-  const rows = [['التاريخ','الحساب','النوع','المبلغ','البيان']];
+  const rows = [['Ø§Ù„ØªØ§Ø±ÙŠØ®','Ø§Ù„Ø­Ø³Ø§Ø¨','Ø§Ù„Ù†ÙˆØ¹','Ø§Ù„Ù…Ø¨Ù„Øº','Ø§Ù„Ø¨ÙŠØ§Ù†']];
   getFilteredTx().forEach(t=>{
-    rows.push([t.date, accountLabel(t), (t.kind==='transfer'?'تحويل':(t.type==='in'?'توريد':'مصروف')), t.amount, (t.note||'').replace(/,/g,' ')]);
+    rows.push([t.date, accountLabel(t), (t.kind==='transfer'?'ØªØ­ÙˆÙŠÙ„':(t.type==='in'?'ØªÙˆØ±ÙŠØ¯':'Ù…ØµØ±ÙˆÙ')), t.amount, (t.note||'').replace(/,/g,' ')]);
   });
   const csv = '\uFEFF' + rows.map(r=>r.join(',')).join('\n');
   const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
-  a.href = url; a.download = 'معاملات_الخزنة_'+todayStr()+'.csv'; a.click();
+  a.href = url; a.download = 'Ù…Ø¹Ø§Ù…Ù„Ø§Øª_Ø§Ù„Ø®Ø²Ù†Ø©_'+todayStr()+'.csv'; a.click();
   URL.revokeObjectURL(url);
 }
 
-/* ---------- PWA: تسجيل service worker وزر التثبيت ---------- */
+/* ---------- ØªØµØ¯ÙŠØ± Excel Ø­Ù‚ÙŠÙ‚ÙŠ (xlsx) ---------- */
+function exportExcel(){
+  const rows = [['Ø§Ù„ØªØ§Ø±ÙŠØ®','Ø§Ù„Ø­Ø³Ø§Ø¨','Ø§Ù„Ù†ÙˆØ¹','Ø§Ù„Ù…Ø¨Ù„Øº','Ø§Ù„Ø¨ÙŠØ§Ù†']];
+  getFilteredTx().forEach(t=>{
+    rows.push([
+      t.date,
+      accountLabel(t),
+      (t.kind==='transfer'?'ØªØ­ÙˆÙŠÙ„':(t.type==='in'?'ØªÙˆØ±ÙŠØ¯':'Ù…ØµØ±ÙˆÙ')),
+      Number(t.amount) * (t.type==='in' ? 1 : -1),
+      t.note||''
+    ]);
+  });
+  const ws = XLSX.utils.aoa_to_sheet(rows);
+  ws['!cols'] = [{wch:12},{wch:28},{wch:10},{wch:14},{wch:30}];
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'Ø§Ù„Ù…Ø¹Ø§Ù…Ù„Ø§Øª');
+  XLSX.writeFile(wb, 'Ù…Ø¹Ø§Ù…Ù„Ø§Øª_Ø§Ù„Ø®Ø²Ù†Ø©_'+todayStr()+'.xlsx');
+  showToast('ØªÙ… ØªØµØ¯ÙŠØ± Ù…Ù„Ù Excel Ø¨Ù†Ø¬Ø§Ø­');
+}
+
+function exportReportExcel(){
+  const {from, to} = getReportRange();
+  const rows = buildReportRows(from, to);
+  const totals = rows.reduce((acc,r)=>{acc.opening+=r.opening;acc.inTotal+=r.inTotal;acc.outTotal+=r.outTotal;acc.closing+=r.closing;return acc;},{opening:0,inTotal:0,outTotal:0,closing:0});
+
+  const data = [['Ø§Ù„Ø­Ø³Ø§Ø¨','Ø±ØµÙŠØ¯ Ø£ÙˆÙ„ Ø§Ù„Ù…Ø¯Ø©','Ø¥Ø¬Ù…Ø§Ù„ÙŠ ØªÙˆØ±ÙŠØ¯','Ø¥Ø¬Ù…Ø§Ù„ÙŠ Ù…ØµØ±ÙˆÙ','Ø±ØµÙŠØ¯ Ø¢Ø®Ø± Ø§Ù„Ù…Ø¯Ø©']];
+  rows.forEach(r=> data.push([r.label, r.opening, r.inTotal, r.outTotal, r.closing]));
+  data.push(['Ø§Ù„Ø¥Ø¬Ù…Ø§Ù„ÙŠ Ø§Ù„Ø¹Ø§Ù…', totals.opening, totals.inTotal, totals.outTotal, totals.closing]);
+
+  const ws = XLSX.utils.aoa_to_sheet(data);
+  ws['!cols'] = [{wch:26},{wch:16},{wch:16},{wch:16},{wch:16}];
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'Ø§Ù„ØªÙ‚Ø±ÙŠØ±');
+  XLSX.writeFile(wb, 'ØªÙ‚Ø±ÙŠØ±_Ø§Ù„Ø®Ø²Ù†Ø©_'+from+'_Ø§Ù„Ù‰_'+to+'.xlsx');
+  showToast('ØªÙ… ØªØµØ¯ÙŠØ± Ù…Ù„Ù Excel Ø¨Ù†Ø¬Ø§Ø­');
+}
+
+/* ---------- PWA: ØªØ³Ø¬ÙŠÙ„ service worker ÙˆØ²Ø± Ø§Ù„ØªØ«Ø¨ÙŠØª ---------- */
 if('serviceWorker' in navigator){
   window.addEventListener('load', ()=>{
     navigator.serviceWorker.register('service-worker.js').catch(err=>console.log('SW error', err));
@@ -1083,14 +1142,14 @@ installBtn.addEventListener('click', async ()=>{
   if(!deferredInstallPrompt) return;
   deferredInstallPrompt.prompt();
   const choice = await deferredInstallPrompt.userChoice;
-  if(choice.outcome === 'accepted'){ showToast('جاري تثبيت التطبيق'); }
+  if(choice.outcome === 'accepted'){ showToast('Ø¬Ø§Ø±ÙŠ ØªØ«Ø¨ÙŠØª Ø§Ù„ØªØ·Ø¨ÙŠÙ‚'); }
   deferredInstallPrompt = null;
   installBtn.style.display = 'none';
 });
 
 window.addEventListener('appinstalled', ()=>{
   installBtn.style.display = 'none';
-  showToast('تم تثبيت التطبيق بنجاح');
+  showToast('ØªÙ… ØªØ«Ø¨ÙŠØª Ø§Ù„ØªØ·Ø¨ÙŠÙ‚ Ø¨Ù†Ø¬Ø§Ø­');
 });
 </script>
 </body>
